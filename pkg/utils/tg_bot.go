@@ -4,9 +4,18 @@ import (
 	"bytes"
 	"encoding/json"
 	"net/http"
+	"os"
+
+	"github.com/joho/godotenv"
 )
 
-const Token = "6948992442:AAE2CzY1eP4JvnB5qE9qz6bl1OpaBce2p_w"
+// .env faylni yuklab olish
+func init() {
+	_ = godotenv.Load()
+}
+
+// Tokenni environmentdan olish
+var Token = os.Getenv("TELEGRAM_BOT_TOKEN")
 
 func SendTelegramMessage(data map[string]interface{}) (map[string]interface{}, error) {
 	url := "https://api.telegram.org/bot" + Token + "/sendMessage"
